@@ -38,7 +38,7 @@ async function init(){
     });
 
     p.on("close", async () => {
-        console.log(`Build completed`);
+        console.log(`Build completed, Uploading files to S3...`);
         const distFolderPath = path.join(__dirname, "output", "dist");
 
         const disFolderContents = fs.readdirSync(distFolderPath, { recursive: true });
@@ -59,3 +59,5 @@ async function init(){
         console.log("All files uploaded to S3 successfully.");
     })
 }
+
+init();
