@@ -44,14 +44,15 @@ async function init(){
         const disFolderContents = fs.readdirSync(distFolderPath, { recursive: true });
 
         for (const file of disFolderContents) {
+            const filePath = path.join(distFolderPath, file);
 
-            if(fs.lstatSync(file).isDirectory()) continue;
+            if(fs.lstatSync(filePath).isDirectory()) continue;
 
             const command = new PutObjectCommand({
                 Bucket: process.env.AWS_BUCKET_NAME,
                 Key: `__outputs/${PROJECT_ID}/${file}`,
-                Body: fs.createReadStream(file),
-                ContentType: mime.lookup(file) || "application/octet-stream"
+                Body: fs.createReadStream(filePath),
+                ContentType: mime.lookup(filePath) || "application/octet-stream"
             });
             await s3Client.send(command);
         }
