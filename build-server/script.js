@@ -2,6 +2,7 @@ const {exec} = require("child_process");
 const path = require("path");
 const fs = require("fs");
 const {S3Client, PutObjectCommand} = require("@aws-sdk/client-s3")
+const mime = require("mime-types");
 
 const s3Client = new S3Client({
     credentials: {
@@ -10,6 +11,8 @@ const s3Client = new S3Client({
     },
     region: process.env.AWS_REGION
 });
+
+const PROJECT_ID = process.env.PROJECT_ID;
 
 async function init(){
     console.log("Initializing build server...");
@@ -46,9 +49,11 @@ async function init(){
 
             const command = new PutObjectCommand({
                 Bucket: process.env.AWS_BUCKET_NAME,
-                Key: file,
-                Body: fs.readFileSync(path.join(distFolderPath, file))
+                Key: `__outputs/${PROJECT_ID}/${file}`,
+                Body: fs.createReadStream(file),
+                ContentType: "application/octet-stream"
             });
+            await s3Client.send(command);
         }
     })
 }
