@@ -1,4 +1,6 @@
 const {exec} = require("child_process");
+const path = require("path");
+const fs = require("fs");
 
 async function init(){
     console.log("Initializing build server...");
@@ -25,5 +27,6 @@ async function init(){
 
     p.on("close", () => {
         console.log(`Build completed`);
+        const distFolderPath = path.join(__dirname, "output", "dist");
     })
 }
