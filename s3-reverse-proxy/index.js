@@ -12,7 +12,11 @@ app.use((req, res) => {
     const subdomain = host.split('.')[0];
 
     const resolveTo = `${BASE_PATH}/${subdomain}`;
-})
+    proxy.web(req, res, { target: resolveTo, changeOrigin: true }, (err) => {
+        console.error(`Error proxying request to ${resolveTo}:`, err);
+        res.status(500).send('Internal Server Error');
+    });
+});
 
 app.listen(PORT, () => {
     console.log(`S3 Reverse Proxy server is running on port ${PORT}`);
