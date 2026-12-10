@@ -28,5 +28,15 @@ async function init(){
     p.on("close", () => {
         console.log(`Build completed`);
         const distFolderPath = path.join(__dirname, "output", "dist");
+
+        const disFolderContents = fs.readdirSync(distFolderPath, { recursive: true });
+
+        for (const file of disFolderContents) {
+
+            if(fs.lstatSync(file).isDirectory()) continue;
+
+            const filePath = path.join(distFolderPath, file);
+            const stats = fs.statSync(filePath);
+        }
     })
 }
