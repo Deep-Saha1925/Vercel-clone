@@ -37,7 +37,7 @@ async function init(){
         console.log('Error:', data.toString());
     });
 
-    p.on("close", () => {
+    p.on("close", async () => {
         console.log(`Build completed`);
         const distFolderPath = path.join(__dirname, "output", "dist");
 
@@ -51,9 +51,11 @@ async function init(){
                 Bucket: process.env.AWS_BUCKET_NAME,
                 Key: `__outputs/${PROJECT_ID}/${file}`,
                 Body: fs.createReadStream(file),
-                ContentType: "application/octet-stream"
+                ContentType: mime.lookup(file) || "application/octet-stream"
             });
             await s3Client.send(command);
         }
+
+        console.log("All files uploaded to S3 successfully.");
     })
 }
