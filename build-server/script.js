@@ -44,8 +44,11 @@ async function init(){
 
             if(fs.lstatSync(file).isDirectory()) continue;
 
-            const filePath = path.join(distFolderPath, file);
-            const stats = fs.statSync(filePath);
+            const command = new PutObjectCommand({
+                Bucket: process.env.AWS_BUCKET_NAME,
+                Key: file,
+                Body: fs.readFileSync(path.join(distFolderPath, file))
+            });
         }
     })
 }
