@@ -18,6 +18,14 @@ app.use((req, res) => {
     });
 });
 
+proxy.on('proxyReq', (proxyReq, req, res, options) => {
+    const url = req.url;
+    if(url === '/') {
+        proxyReq.path += '/index.html';
+    }
+
+});
+
 app.listen(PORT, () => {
     console.log(`S3 Reverse Proxy server is running on port ${PORT}`);
 });
